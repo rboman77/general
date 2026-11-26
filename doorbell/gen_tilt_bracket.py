@@ -3,7 +3,7 @@ from stl import mesh
 
 
 def generate_nest_hello_wedge(
-    filename="nest_hello_10up_15right_2stage_notched_v2.stl", ):
+    filename="nest_hello_10up_15right_2stage_v2_notched.stl", ):
     # Core dimensions (mm) matching 1st-gen Nest Hello metal backplate
     width = 43.0
     height = 114.0
