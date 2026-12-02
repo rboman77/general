@@ -17,7 +17,7 @@ hole_clearance = 0.15  # Minimum material margin from edges and between holes
 # ==========================================
 # 1. Build the Base Disk (End Cap)
 # ==========================================
-# Centered at the origin, extruded upward along the Z-axis
+# Solid 6" disk centered at the origin, extruded upward along the Z-axis
 disk = cq.Workplane("XY").circle(disk_dia / 2.0).extrude(disk_thickness)
 
 # ==========================================
@@ -34,45 +34,30 @@ cylinder = (
     .extrude(cyl_length)
 )
 
-# Combine the disk and cylinder into a single solid body
+# Combine the solid disk and hollow cylinder into a single body
 part = disk.union(cylinder)
 
 # ==========================================
-# 3. Cut the Center Bore Through the Disk
+# 3. Populate 0.5" Holes Across the Entire Disk
 # ==========================================
-# Opens the disk to match the hollow interior of the cylinder
-part = (
-    part.faces(">Z")
-    .workplane()
-    .circle(cyl_inner_dia / 2.0)
-    .cutThruAll()
-)
-
-# ==========================================
-# 4. Populate 0.5" Holes Across the Disk
-# ==========================================
-# Calculate the usable radial band on the disk outside the cylinder wall
-min_radius = (cyl_outer_dia / 2.0) + (hole_dia / 2.0) + hole_clearance
+min_pitch = hole_dia + hole_clearance
 max_radius = (disk_dia / 2.0) - (hole_dia / 2.0) - hole_clearance
 
-# Determine how many concentric rings of holes fit in the available space
-radial_span = max_radius - min_radius
-min_pitch = hole_dia + hole_clearance
-num_rings = max(1, int(radial_span // min_pitch) + 1)
+# Place a center hole at the origin (0, 0)
+hole_centers = [(0.0, 0.0)]
 
-hole_centers = []
+# Calculate concentric rings starting from the first clearance ring outside the center hole
+num_rings = int(max_radius // min_pitch)
 
-for i in range(num_rings):
-    if num_rings == 1:
-        r = (min_radius + max_radius) / 2.0
-    else:
-        r = min_radius + i * (radial_span / (num_rings - 1))
+for i in range(1, num_rings + 1):
+    # Evenly distribute ring radii from the center out to the outer edge margin
+    r = i * (max_radius / num_rings)
     
     # Calculate maximum holes that fit around this circumference without overlapping
     circumference = 2.0 * math.pi * r
     num_holes = int(circumference // min_pitch)
     
-    # Offset every other ring by half a step for better packing
+    # Offset every other ring by half a step for uniform packing
     angle_offset = (math.pi / num_holes) if (i % 2 == 1) else 0.0
     
     for j in range(num_holes):
@@ -81,7 +66,7 @@ for i in range(num_rings):
         y = r * math.sin(theta)
         hole_centers.append((x, y))
 
-# Cut all calculated holes through the disk
+# Cut all calculated holes through the disk only (depth = disk_thickness)
 part = (
     part.faces("<Z")
     .workplane()
@@ -90,9 +75,9 @@ part = (
 )
 
 # ==========================================
-# 5. Export CAD Files
+# 4. Export CAD Files
 # ==========================================
-cq.exporters.export(part, "flanged_perforated_cylinder.step")
-cq.exporters.export(part, "flanged_perforated_cylinder.stl")
+cq.exporters.export(part, "perforated_cap_cylinder.step")
+cq.exporters.export(part, "perforated_cap_cylinder.stl")
 
-print(f"Successfully generated model with {len(hole_centers)} holes.")
+print(f"Successfully generated model with {len(hole_centers)} holes across the full disk.")
