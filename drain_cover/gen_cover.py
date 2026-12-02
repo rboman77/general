@@ -81,3 +81,12 @@ cq.exporters.export(part, "perforated_cap_cylinder.step")
 cq.exporters.export(part, "perforated_cap_cylinder.stl")
 
 print(f"Successfully generated model with {len(hole_centers)} holes across the full disk.")
+
+
+# INCH_TO_MM = 25.4
+
+# # Scale the finished part from inches to millimeters before exporting
+# part_mm = part.val().scale(INCH_TO_MM)
+
+# cq.exporters.export(part_mm, "perforated_cap_cylinder_mm.step")
+# cq.exporters.export(part_mm, "perforated_cap_cylinder_mm.stl")
