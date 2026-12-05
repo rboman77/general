@@ -6,12 +6,12 @@ from typing import Any, List, Dict
 
 import pandas as pd  # type: ignore
 
-# /mnt/chromeos/GoogleDrive/MyDrive
-
-# data_folder = (pathlib.Path('/mnt') / 'g' / 'My Drive' / 'finance' /
-#               'retirement')
-data_folder = (pathlib.Path('/mnt') / 'chromeos' / 'GoogleDrive' / 'MyDrive' /
-               'finance' / 'retirement')
+# For using WSL
+data_folder = (pathlib.Path('/mnt') / 'g' / 'My Drive' / 'finance' /
+               'retirement')
+# For using Chromebook
+# data_folder = (pathlib.Path('/mnt') / 'chromeos' / 'GoogleDrive' / 'MyDrive' /
+#               'finance' / 'retirement')
 tax_json_file = data_folder / 'tax_estimation_2026.json'
 
 
