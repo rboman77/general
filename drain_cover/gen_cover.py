@@ -7,9 +7,9 @@ import pathlib
 # ==========================================
 cyl_outer_dia = 2.75
 cyl_wall_thickness = 0.125  # Assumed wall thickness (2.5" inner diameter)
-cyl_length = 4.0
+cyl_length = 1.0
 
-disk_dia = 6.0
+disk_dia = 4.0
 disk_thickness = 0.25
 
 hole_dia = 0.25
@@ -84,6 +84,6 @@ save_folder = pathlib.Path('/mnt/c/Users/rboman/Downloads')
 part_mm = part.val().scale(INCH_TO_MM)  # type:ignore
 
 cq.exporters.export(part_mm,
-                    str(save_folder / "perforated_cap_cylinder_mm.step"))
+                    str(save_folder / "perforated_cap_cylinder_mm_v3.step"))
 cq.exporters.export(part_mm,
-                    str(save_folder / "perforated_cap_cylinder_mm.stl"))
+                    str(save_folder / "perforated_cap_cylinder_mm_v3.stl"))
