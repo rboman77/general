@@ -8,7 +8,7 @@ import pathlib
 fudge_space = 0.125
 cyl_outer_dia = 2.75 - fudge_space
 cyl_wall_thickness = 0.125  # Assumed wall thickness (2.5" inner diameter)
-cyl_length = 1.0
+cyl_length = 0.5
 
 disk_dia = 4.0
 disk_thickness = 0.25
@@ -85,6 +85,6 @@ save_folder = pathlib.Path('/mnt/c/Users/rboman/Downloads')
 part_mm = part.val().scale(INCH_TO_MM)  # type:ignore
 
 cq.exporters.export(part_mm,
-                    str(save_folder / "perforated_cap_cylinder_mm_v4.step"))
+                    str(save_folder / "perforated_cap_cylinder_mm_v5.step"))
 cq.exporters.export(part_mm,
-                    str(save_folder / "perforated_cap_cylinder_mm_v4.stl"))
+                    str(save_folder / "perforated_cap_cylinder_mm_v5.stl"))
