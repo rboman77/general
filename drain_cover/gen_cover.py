@@ -5,7 +5,8 @@ import pathlib
 # ==========================================
 # Parametric Dimensions (in inches)
 # ==========================================
-cyl_outer_dia = 2.75
+fudge_space = 0.125
+cyl_outer_dia = 2.75 - fudge_space
 cyl_wall_thickness = 0.125  # Assumed wall thickness (2.5" inner diameter)
 cyl_length = 1.0
 
@@ -84,6 +85,6 @@ save_folder = pathlib.Path('/mnt/c/Users/rboman/Downloads')
 part_mm = part.val().scale(INCH_TO_MM)  # type:ignore
 
 cq.exporters.export(part_mm,
-                    str(save_folder / "perforated_cap_cylinder_mm_v3.step"))
+                    str(save_folder / "perforated_cap_cylinder_mm_v4.step"))
 cq.exporters.export(part_mm,
-                    str(save_folder / "perforated_cap_cylinder_mm_v3.stl"))
+                    str(save_folder / "perforated_cap_cylinder_mm_v4.stl"))
