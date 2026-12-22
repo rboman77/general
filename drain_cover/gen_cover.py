@@ -5,12 +5,11 @@ import pathlib
 # ==========================================
 # Parametric Dimensions (in inches)
 # ==========================================
-fudge_space = 0.125
-cyl_outer_dia = 2.75 - fudge_space
+cyl_outer_dia = 2 + 3 / 8.
 cyl_wall_thickness = 0.125  # Assumed wall thickness (2.5" inner diameter)
 cyl_length = 0.5
 
-disk_dia = 4.0
+disk_dia = 5.0
 disk_thickness = 0.25
 
 hole_dia = 0.25
