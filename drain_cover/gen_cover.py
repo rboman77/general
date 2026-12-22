@@ -84,6 +84,6 @@ save_folder = pathlib.Path('/mnt/c/Users/rboman/Downloads')
 part_mm = part.val().scale(INCH_TO_MM)  # type:ignore
 
 cq.exporters.export(part_mm,
-                    str(save_folder / "perforated_cap_cylinder_mm_v5.step"))
+                    str(save_folder / "perforated_cap_cylinder_mm_v6.step"))
 cq.exporters.export(part_mm,
-                    str(save_folder / "perforated_cap_cylinder_mm_v5.stl"))
+                    str(save_folder / "perforated_cap_cylinder_mm_v6.stl"))
