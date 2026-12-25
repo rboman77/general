@@ -3,7 +3,7 @@ from stl import mesh
 
 
 def generate_nest_hello_wedge(
-    filename="nest_hello_10up_15right_2stage_v2_notched.stl", ):
+    filename="nest_hello_10up_15right_2stage_v3a_notched.stl", ):
     # Core dimensions (mm) matching 1st-gen Nest Hello metal backplate
     width = 43.0
     height = 114.0
@@ -26,7 +26,7 @@ def generate_nest_hello_wedge(
 
     # 1A. Rear recessed wire-slack pocket (16 mm x 28 mm x 3.5 mm deep)
     wire_pocket = (np.abs(xx) <= 8.0) & (np.abs(yy) <= 14.0)
-    z_bot = np.where(wire_pocket, 3.5, z_bot)
+    z_bot = np.where(wire_pocket, 7.0, z_bot)
 
     # 1B. Full pass-through hole for doorbell wires (12 mm x 18 mm center slot)
     wire_through = (np.abs(xx) <= 6.0) & (np.abs(yy) <= 9.0)
