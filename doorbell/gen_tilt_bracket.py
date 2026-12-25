@@ -3,7 +3,7 @@ from stl import mesh
 
 
 def generate_nest_hello_wedge(
-    filename="nest_hello_10up_15right_2stage_v3a_notched.stl", ):
+    filename="nest_hello_10up_15right_2stage_v3b_notched.stl", ):
     # Core dimensions (mm) matching 1st-gen Nest Hello metal backplate
     width = 43.0
     height = 114.0
@@ -24,12 +24,12 @@ def generate_nest_hello_wedge(
     z_top = z_raw - np.min(z_raw) + min_thickness
     z_bot = np.zeros_like(z_top)
 
-    # 1A. Rear recessed wire-slack pocket (16 mm x 28 mm x 3.5 mm deep)
+    # 1A. Rear recessed wire-slack pocket (16 mm x 28 mm x 7 mm deep)
     wire_pocket = (np.abs(xx) <= 8.0) & (np.abs(yy) <= 14.0)
     z_bot = np.where(wire_pocket, 7.0, z_bot)
 
-    # 1B. Full pass-through hole for doorbell wires (12 mm x 18 mm center slot)
-    wire_through = (np.abs(xx) <= 6.0) & (np.abs(yy) <= 9.0)
+    # 1B. Full pass-through hole for doorbell wires (12 mm x 22 mm center slot)
+    wire_through = (np.abs(xx) <= 6.0) & (np.abs(yy) <= 11.0)
     z_top = np.where(wire_through, 0.0, z_top)
     z_bot = np.where(wire_through, 0.0, z_bot)
 
@@ -49,8 +49,8 @@ def generate_nest_hello_wedge(
         cbore = (r_wall > 2.25) & (r_wall <= 4.25)
         z_top = np.where(cbore, np.minimum(z_top, 3.2), z_top)
 
-    # 3. Offset backplate pilot holes (shifted +12 mm Y, 58.74 mm apart, 2.2 mm dia)
-    plate_offset_y = -12.0
+    # 3. Offset backplate pilot holes (shifted +10 mm Y, 58.74 mm apart, 2.2 mm dia)
+    plate_offset_y = -10.0
     for sy in (plate_offset_y - wall_hole_y, plate_offset_y + wall_hole_y):
         r_pilot = np.hypot(xx, yy - sy)
         pilot = r_pilot <= 1.1
