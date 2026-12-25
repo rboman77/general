@@ -28,8 +28,8 @@ def generate_nest_hello_wedge(
     wire_pocket = (np.abs(xx) <= 8.0) & (np.abs(yy) <= 14.0)
     z_bot = np.where(wire_pocket, 7.0, z_bot)
 
-    # 1B. Full pass-through hole for doorbell wires (12 mm x 22 mm center slot)
-    wire_through = (np.abs(xx) <= 6.0) & (np.abs(yy) <= 11.0)
+    # 1B. Full pass-through hole for doorbell wires (12 mm x 26 mm center slot)
+    wire_through = (np.abs(xx) <= 6.0) & (np.abs(yy) <= 13.0)
     z_top = np.where(wire_through, 0.0, z_top)
     z_bot = np.where(wire_through, 0.0, z_bot)
 
