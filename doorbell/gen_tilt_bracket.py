@@ -9,8 +9,8 @@ def generate_nest_hello_wedge(
     height = 114.0
     min_thickness = 4.0
 
-    # Tilt angles: +10 deg upward pitch, +15 deg rightward yaw
-    pitch_rad = np.radians(10.0)
+    # Tilt angles: +20 deg upward pitch, +15 deg rightward yaw
+    pitch_rad = np.radians(20.0)
     yaw_rad = np.radians(15.0)
 
     # Grid resolution for smooth Boolean cutouts
