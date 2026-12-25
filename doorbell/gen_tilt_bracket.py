@@ -50,7 +50,7 @@ def generate_nest_hello_wedge(
         z_top = np.where(cbore, np.minimum(z_top, 3.2), z_top)
 
     # 3. Offset backplate pilot holes (shifted +12 mm Y, 58.74 mm apart, 2.2 mm dia)
-    plate_offset_y = 12.0
+    plate_offset_y = -12.0
     for sy in (plate_offset_y - wall_hole_y, plate_offset_y + wall_hole_y):
         r_pilot = np.hypot(xx, yy - sy)
         pilot = r_pilot <= 1.1
